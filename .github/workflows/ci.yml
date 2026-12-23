@@ -38,7 +38,7 @@ permissions:
 jobs:
   lint:
     name: Lint skills, commands, settings
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
@@ -55,7 +55,7 @@ jobs:
 
   security-guards:
     name: Security guards (permissions, gitignore, manifests)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
@@ -67,7 +67,7 @@ jobs:
 
   python-tests:
     name: Python tool tests (Python ${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       fail-fast: false
       matrix:
@@ -113,7 +113,7 @@ jobs:
     # being gated to a specific repository. Enabling Dependency graph under
     # Settings -> Advanced Security activates the real check on any repo.
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
@@ -145,7 +145,7 @@ jobs:
     # README's Linux setup path is apt, so both ends of the moderncv range
     # users actually have stay compiled.
     name: Compile example CV and cover letter (${{ matrix.leg.name }})
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     container: ${{ matrix.leg.container }}
     strategy:
       fail-fast: false
@@ -222,7 +222,7 @@ jobs:
     # having to edit this workflow - the same reason security-guards globs
     # .agents/**/package.json instead of naming the shipped portals.
     name: Discover portal CLIs
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       tools: ${{ steps.list.outputs.tools }}
     steps:
@@ -240,7 +240,7 @@ jobs:
     name: CLI checks ${{ matrix.tool }}
     needs: discover-clis
     if: needs.discover-clis.outputs.tools != '[]'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       fail-fast: false
       matrix:
@@ -270,7 +270,7 @@ jobs:
   placeholder-integrity:
     name: Placeholder integrity (upstream template only)
     if: github.repository == 'ai-job-search-dev/ai-job-search'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
