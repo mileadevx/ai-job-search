@@ -31,7 +31,7 @@ jobs:
   release:
     name: Tag and publish the weekly release
     if: github.repository == 'ai-job-search-dev/ai-job-search'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
       actions: read
